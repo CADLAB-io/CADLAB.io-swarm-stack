@@ -10,7 +10,7 @@ services:
       restart_policy:
         condition: any
         delay: 5s
-    image: docker.cadlab.io/self-hosted/cadlab:2.2.2
+    image: docker.cadlab.io/self-hosted/cadlab:2.2.3
     logging:
       driver: json-file
       options:
@@ -112,7 +112,7 @@ services:
       restart_policy:
         condition: any
         delay: 5s
-    image: docker.cadlab.io/self-hosted/nginx:1.0.24
+    image: docker.cadlab.io/self-hosted/nginx:1.0.25
     logging:
       driver: json-file
       options:
@@ -120,15 +120,6 @@ services:
         max-size: 5M
     networks:
       cadlab_net: null
-    ports:
-      - mode: host
-        target: 80
-        published: 80
-        protocol: tcp
-      - mode: host
-        target: 443
-        published: 443
-        protocol: tcp
     volumes:
       - type: volume
         source: acme
@@ -150,6 +141,15 @@ services:
         source: ./logs/nginx
         target: /var/log/nginx
         bind: {}
+    ports:
+      - mode: host
+        target: 80
+        published: 80
+        protocol: tcp
+      - mode: host
+        target: 443
+        published: 443
+        protocol: tcp
 networks:
   cadlab_net:
     name: cadlab_net
