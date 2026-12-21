@@ -10,7 +10,7 @@ services:
       restart_policy:
         condition: any
         delay: 5s
-    image: docker.cadlab.io/self-hosted/cadlab:2.2.3
+    image: docker.cadlab.io/self-hosted/cadlab:2.2.4
     logging:
       driver: json-file
       options:
@@ -112,7 +112,7 @@ services:
       restart_policy:
         condition: any
         delay: 5s
-    image: docker.cadlab.io/self-hosted/nginx:1.0.25
+    image: docker.cadlab.io/self-hosted/nginx:1.0.26
     logging:
       driver: json-file
       options:
